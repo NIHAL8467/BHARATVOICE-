@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BharatVoice Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bv-accent: #5b6cff;
+      --bv-accent-2: #7a5cff;
+      --bv-success: #10b981;
+      --bv-warning: #f59e0b;
+      --bv-danger: #ef4444;
+      --bv-bg: #f7f9fc;
+      --bv-panel: #ffffff;
+      --bv-muted: #f2f4f7;
+      --bv-text: #0f172a;
+      --bv-text-muted: #475569;
+      --bv-border: #e5e7eb;
+      --bv-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+      --bv-grad: linear-gradient(135deg, #5b6cff 0%, #7a5cff 100%);
+      --bv-ease: cubic-bezier(.22, .61, .36, 1);
+      --bv-speed-fast: .15s;
+      --bv-speed: .22s;
+      --bv-speed-slow: .35s;
+    }
+    
+    html[data-theme="dark"] {
+      --bv-bg: #0f172a;
+      --bv-panel: #1e293b;
+      --bv-muted: #334155;
+      --bv-text: #f8fafc;
+      --bv-text-muted: #94a3b8;
+      --bv-border: #334155;
+      --bv-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    
+    @keyframes bv-shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    .bv-skeleton {
+      background-color: var(--bv-muted);
+      background-image: linear-gradient(90deg, var(--bv-muted) 25%, #fdfdff11 37%, var(--bv-muted) 63%);
+      background-size: 400% 100%;
+      animation: bv-shimmer 1.4s var(--bv-ease) infinite;
+    }
+    .bv-card-hover { transition: box-shadow var(--bv-speed) var(--bv-ease), transform var(--bv-speed) var(--bv-ease); }
+    .bv-card-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(17,24,39,.10); }
+    
+    html[data-theme="dark"] .bv-card-hover:hover { box-shadow: 0 14px 32px rgba(0,0,0,.25); }
+    
+    @keyframes bv-wave { 0%,100%{ transform: scaleY(0.2); } 50%{ transform: scaleY(1); } }
+    .bv-bar { animation: bv-wave .9s var(--bv-ease) infinite alternate; }
+  </style>
+  <script>
+    function initTheme() {
+      const theme = localStorage.getItem("bv-theme") || "light";
+      document.documentElement.dataset.theme = theme;
+    }
+    initTheme();
+    
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: 'var(--bv-accent)',
+              'accent-2': 'var(--bv-accent-2)',
+            },
+            surface: {
+              bg: 'var(--bv-bg)',
+              panel: 'var(--bv-panel)',
+              muted: 'var(--bv-muted)',
+            },
+            text: {
+              DEFAULT: 'var(--bv-text)',
+              'muted': 'var(--bv-text-muted)',
+            },
+            border: 'var(--bv-border)',
+            success: 'var(--bv-success)',
+            warning: 'var(--bv-warning)',
+            danger: 'var(--bv-danger)',
+          },
+          boxShadow: {
+            DEFAULT: 'var(--bv-shadow)',
+          },
+          transitionTimingFunction: {
+            'ease-bv': 'var(--bv-ease)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      background-color: var(--bv-bg);
+      color: var(--bv-text);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bv-muted); }
+    ::-webkit-scrollbar-thumb { background: var(--bv-border); border-radius: 4px; border: 2px solid var(--bv-muted); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--bv-text-muted); }
+    
+    .gradient-text { background: var(--bv-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  </style>
+  <script src="https://unpkg.com/lamejs@1.2.1/lame.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+      "framer-motion": "https://aistudiocdn.com/framer-motion@^11.2.12",
+      "lucide-react": "https://aistudiocdn.com/lucide-react@^0.408.0"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
